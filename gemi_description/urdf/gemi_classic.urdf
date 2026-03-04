@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<robot name="gemi_robot">
+
+  <link name="gemi_part">
+    <visual>
+      <origin xyz="0.1 0 0.15" rpy="0 0 -1.5708"/>
+      <geometry>
+        <mesh filename="file:///home/piri_derya/ros2_ws/src/gemi_description/meshes/Gemi1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="red"><color rgba="0.8 0.1 0.1 1.0"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.05" rpy="0 1.5708 0"/>
+      <geometry><cylinder length="1.5" radius="0.45"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="45.0"/> 
+      <origin xyz="0.1 0 -0.2" rpy="0 0 0"/> 
+      <inertia ixx="10.0" ixy="0.0" ixz="0.0" iyy="10.0" iyz="0.0" izz="10.0"/>
+    </inertial>
+  </link>
+
+  <link name="lidar_link">
+    <visual>
+      <geometry><cylinder length="0.1" radius="0.05"/></geometry>
+      <material name="black"><color rgba="0 0 0 1"/></material>
+    </visual>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+  </link>
+
+  <joint name="lidar_joint" type="fixed">
+    <parent link="gemi_part"/>
+    <child link="lidar_link"/>
+    <origin xyz="0.5 0 0.3" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="lidar_link">
+    <sensor type="ray" name="head_hokuyo_sensor">
+      <pose>0 0 0 0 0 0</pose>
+      <visualize>true</visualize> <update_rate>10</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.6</min>
+          <max>20.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </ray>
+      <plugin name="gazebo_ros_head_hokuyo_controller" filename="libgazebo_ros_ray_sensor.so">
+        <ros>
+          <namespace>/</namespace>
+          <remapping>~/out:=/model/gemi_robot/lidar</remapping>
+        </ros>
+        <output_type>sensor_msgs/LaserScan</output_type>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <gazebo>
+    <plugin name="object_controller" filename="libgazebo_ros_planar_move.so">
+      <command_topic>cmd_vel</command_topic>
+      <odometry_topic>odom</odometry_topic>
+      <odometry_frame>odom</odometry_frame>
+      <odometry_rate>20.0</odometry_rate>
+      <robot_base_frame>gemi_part</robot_base_frame>
+    </plugin>
+  </gazebo>
+
+</robot>

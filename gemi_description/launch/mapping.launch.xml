@@ -1,0 +1,21 @@
+<launch>
+
+  <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher">
+    <param name="robot_description" value="$(command 'xacro $(find-pkg-share gemi_description)/urdf/gemi_robot.urdf')" />
+  </node>
+
+  <node pkg="rviz2" exec="rviz2" name="rviz2" output="screen" 
+        args="-d $(find-pkg-share gemi_description)/rviz/map_config.rviz" />
+
+  <include file="$(find-pkg-share rplidar_ros)/launch/rplidar_a2m12_launch.py">
+    <arg name="frame_id" value="lidar" />
+  </include>
+
+  <node pkg="tf2_ros" exec="static_transform_publisher" name="fake_odom_publisher" 
+        args="0 0 0 0 0 0 odom base_footprint" />
+
+  <include file="$(find-pkg-share slam_toolbox)/launch/online_async_launch.py">
+    <arg name="slam_params_file" value="$(find-pkg-share gemi_description)/config/mapper_params_online_async.yaml" />
+  </include>
+
+</launch>

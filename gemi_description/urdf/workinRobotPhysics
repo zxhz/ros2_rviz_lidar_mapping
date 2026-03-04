@@ -1,0 +1,360 @@
+<?xml version="1.0"?>
+<robot name="gemi_robot">
+
+  <link name="gemi_part">
+    <visual>
+      <origin xyz="0.1 1.66 0.45" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file:///home/piri_derya/ros2_ws/src/gemi_description/meshes/Gemi1.stl" scale="0.0015 0.0015 0.0015"/>
+      </geometry>
+      <material name="red">
+        <color rgba="0.8 0.1 0.1 1.0"/>
+      </material>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0.05" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder length="0.9" radius="0.3"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="45.0"/> 
+      <origin xyz="0 0 -0.15" rpy="0 0 0"/> 
+      <inertia 
+        ixx="10.0" ixy="0.0" ixz="0.0" 
+        iyy="10.0" iyz="0.0" 
+        izz="10.0"/>
+    </inertial>
+  </link>
+
+  <gazebo>
+    <plugin filename="libSurface.so" name="vrx::Surface">
+      <link_name>gemi_part</link_name>
+      <hull_length>0.9</hull_length> 
+      <hull_radius>0.3</hull_radius> 
+      <fluid_level>0.0</fluid_level>
+      <points>
+        <point>0.4 0.2 0</point>
+        <point>-0.4 0.2 0</point>
+        <point>0.4 -0.2 0</point>
+        <point>-0.4 -0.2 0</point>
+      </points>
+      <wavefield>
+        <topic>/vrx/wavefield/parameters</topic>
+      </wavefield>
+    </plugin>
+  </gazebo>
+
+  <gazebo>
+    <plugin filename="libSimpleHydrodynamics.so" name="vrx::SimpleHydrodynamics">
+      <link_name>gemi_part</link_name>
+      <xDotU>5.0</xDotU> <yDotV>5.0</yDotV> <zDotW>20.0</zDotW> 
+      <kDotP>0.0</kDotP> <mDotQ>0.0</mDotQ> <nDotR>0.0</nDotR>
+      <xU>20.0</xU> <xUabsU>20.0</xUabsU>
+      <yV>20.0</yV> <yVabsV>20.0</yVabsV>
+      <zW>40.0</zW> <zWabsW>40.0</zWabsW>
+      <kP>20.0</kP> <kPabsP>20.0</kPabsP>
+      <mQ>80.0</mQ> <mQabsQ>80.0</mQabsQ>
+      <nR>20.0</nR> <nRabsR>20.0</nRabsR>
+    </plugin>
+  </gazebo>
+
+</robot>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- with the motors:     -->
+
+
+
+
+
+
+<?xml version="1.0"?>
+<robot name="gemi_robot">
+
+  <link name="gemi_part">
+    <visual>
+      <origin xyz="0.1 1.66 0.15" rpy="0 0 -1.5708"/>
+      <geometry>
+        <mesh filename="file:///home/aquatech/ros2_ws/src/gemi_description/meshes/Gemi1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="red">
+        <color rgba="0.8 0.1 0.1 1.0"/>
+      </material>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0.05" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder length="0.9" radius="0.26"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="45.0"/> 
+      <origin xyz="0.1 0 -0.15" rpy="0 0 0"/> 
+      <inertia ixx="10.0" ixy="0.0" ixz="0.0" iyy="10.0" iyz="0.0" izz="10.0"/>
+    </inertial>
+  </link>
+
+  <link name="left_outer_motor">
+    <visual><geometry><cylinder length="0.1" radius="0.04"/></geometry><material name="black"><color rgba="0 0 0 1"/></material></visual>
+    <inertial><mass value="0.3"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+  </link>
+  <joint name="left_outer_joint" type="continuous"> <parent link="gemi_part"/>
+    <child link="left_outer_motor"/>
+    <origin xyz="-0.9 2.1 -0.15" rpy="0 1.5708 0"/> 
+    <axis xyz="0 0 1"/>
+    <limit effort="50" velocity="20"/>
+  </joint>
+
+  <link name="left_inner_motor">
+    <visual><geometry><cylinder length="0.1" radius="0.04"/></geometry><material name="black"><color rgba="0 0 0 1"/></material></visual>
+    <inertial><mass value="0.3"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+  </link>
+  <joint name="left_inner_joint" type="continuous">
+    <parent link="gemi_part"/>
+    <child link="left_inner_motor"/>
+    <origin xyz="-0.9 2.0 -0.15" rpy="0 1.5708 0"/> 
+    <axis xyz="0 0 1"/>
+    <limit effort="50" velocity="20"/>
+  </joint>
+
+  <link name="right_inner_motor">
+    <visual><geometry><cylinder length="0.1" radius="0.04"/></geometry><material name="black"><color rgba="0 0 0 1"/></material></visual>
+    <inertial><mass value="0.3"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+  </link>
+  <joint name="right_inner_joint" type="continuous">
+    <parent link="gemi_part"/>
+    <child link="right_inner_motor"/>
+    <origin xyz="-0.9 1.5 -0.15" rpy="0 1.5708 0"/> 
+    <axis xyz="0 0 1"/>
+    <limit effort="50" velocity="20"/>
+  </joint>
+
+  <link name="right_outer_motor">
+    <visual><geometry><cylinder length="0.1" radius="0.04"/></geometry><material name="black"><color rgba="0 0 0 1"/></material></visual>
+    <inertial><mass value="0.3"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+  </link>
+  <joint name="right_outer_joint" type="continuous">
+    <parent link="gemi_part"/>
+    <child link="right_outer_motor"/>
+    <origin xyz="-0.9 1.4 -0.15" rpy="0 1.5708 0"/> 
+    <axis xyz="0 0 1"/>
+    <limit effort="50" velocity="20"/>
+  </joint>
+
+  <gazebo>
+    <plugin filename="libSurface.so" name="vrx::Surface">
+      <link_name>gemi_part</link_name>
+      <hull_length>0.9</hull_length> <hull_radius>0.26</hull_radius> <fluid_level>0.0</fluid_level>
+      <points>
+        <point>0.4 0.2 0</point>  <point>-0.4 0.2 0</point> 
+        <point>0.4 -0.2 0</point> <point>-0.4 -0.2 0</point> 
+      </points>
+      <wavefield>
+        <topic>/vrx/wavefield/parameters</topic>
+      </wavefield>
+    </plugin>
+  </gazebo>
+
+  <gazebo>
+    <plugin filename="libSimpleHydrodynamics.so" name="vrx::SimpleHydrodynamics">
+      <link_name>gemi_part</link_name>
+      <xDotU>5.0</xDotU> <yDotV>5.0</yDotV> <zDotW>20.0</zDotW> 
+      <kDotP>0.0</kDotP> <mDotQ>0.0</mDotQ> <nDotR>0.0</nDotR>
+      <xU>20.0</xU> <yV>20.0</yV> <zW>40.0</zW> 
+      <kP>20.0</kP> <mQ>80.0</mQ> <nR>20.0</nR>
+    </plugin>
+  </gazebo>
+
+  <gazebo>
+    <plugin filename="ignition-gazebo-thruster-system" name="ignition::gazebo::systems::Thruster">
+      <joint_name>left_outer_joint</joint_name>
+      <thrust_coefficient>0.02</thrust_coefficient> <fluid_density>1000</fluid_density>
+      <max_thrust_cmd>50.0</max_thrust_cmd> <velocity_control>true</velocity_control>
+    </plugin>
+    <plugin filename="ignition-gazebo-thruster-system" name="ignition::gazebo::systems::Thruster">
+      <joint_name>left_inner_joint</joint_name>
+      <thrust_coefficient>0.02</thrust_coefficient> <fluid_density>1000</fluid_density>
+      <max_thrust_cmd>50.0</max_thrust_cmd> <velocity_control>true</velocity_control>
+    </plugin>
+    <plugin filename="ignition-gazebo-thruster-system" name="ignition::gazebo::systems::Thruster">
+      <joint_name>right_inner_joint</joint_name>
+      <thrust_coefficient>0.02</thrust_coefficient> <fluid_density>1000</fluid_density>
+      <max_thrust_cmd>50.0</max_thrust_cmd> <velocity_control>true</velocity_control>
+    </plugin>
+    <plugin filename="ignition-gazebo-thruster-system" name="ignition::gazebo::systems::Thruster">
+      <joint_name>right_outer_joint</joint_name>
+      <thrust_coefficient>0.02</thrust_coefficient> <fluid_density>1000</fluid_density>
+      <max_thrust_cmd>50.0</max_thrust_cmd> <velocity_control>true</velocity_control>
+    </plugin>
+  </gazebo>
+
+</robot>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- and this one-->
+
+
+
+
+<?xml version="1.0"?>
+<robot name="gemi_robot">
+
+  <link name="gemi_part">
+    <visual>
+      <origin xyz="0.1 0 0.15" rpy="0 0 -1.5708"/>
+      <geometry>
+        <mesh filename="file:///home/aquatech/ros2_ws/src/gemi_description/meshes/Gemi1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="red">
+        <color rgba="0.8 0.1 0.1 1.0"/>
+      </material>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0.05" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder length="1.5" radius="0.45"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="45.0"/> 
+      <origin xyz="0.1 0 -0.2" rpy="0 0 0"/> 
+      <inertia ixx="10.0" ixy="0.0" ixz="0.0" iyy="10.0" iyz="0.0" izz="10.0"/>
+    </inertial>
+  </link>
+
+  <link name="left_outer_motor">
+    <visual><geometry><cylinder length="0.1" radius="0.04"/></geometry><material name="black"><color rgba="0 0 0 1"/></material></visual>
+    <inertial><mass value="0.3"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+  </link>
+  <joint name="left_outer_joint" type="continuous"> 
+    <parent link="gemi_part"/>
+    <child link="left_outer_motor"/>
+    <origin xyz="-0.9 0.35 -0.15" rpy="0 1.5708 0"/> 
+    <axis xyz="0 0 1"/>
+    <limit effort="50" velocity="20"/>
+  </joint>
+
+  <link name="left_inner_motor">
+    <visual><geometry><cylinder length="0.1" radius="0.04"/></geometry><material name="black"><color rgba="0 0 0 1"/></material></visual>
+    <inertial><mass value="0.3"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+  </link>
+  <joint name="left_inner_joint" type="continuous">
+    <parent link="gemi_part"/>
+    <child link="left_inner_motor"/>
+    <origin xyz="-0.9 0.25 -0.15" rpy="0 1.5708 0"/> 
+    <axis xyz="0 0 1"/>
+    <limit effort="50" velocity="20"/>
+  </joint>
+
+  <link name="right_inner_motor">
+    <visual><geometry><cylinder length="0.1" radius="0.04"/></geometry><material name="black"><color rgba="0 0 0 1"/></material></visual>
+    <inertial><mass value="0.3"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+  </link>
+  <joint name="right_inner_joint" type="continuous">
+    <parent link="gemi_part"/>
+    <child link="right_inner_motor"/>
+    <origin xyz="-0.9 -0.25 -0.15" rpy="0 1.5708 0"/> 
+    <axis xyz="0 0 1"/>
+    <limit effort="50" velocity="20"/>
+  </joint>
+
+  <link name="right_outer_motor">
+    <visual><geometry><cylinder length="0.1" radius="0.04"/></geometry><material name="black"><color rgba="0 0 0 1"/></material></visual>
+    <inertial><mass value="0.3"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+  </link>
+  <joint name="right_outer_joint" type="continuous">
+    <parent link="gemi_part"/>
+    <child link="right_outer_motor"/>
+    <origin xyz="-0.9 -0.35 -0.15" rpy="0 1.5708 0"/> 
+    <axis xyz="0 0 1"/>
+    <limit effort="50" velocity="20"/>
+  </joint>
+
+  <gazebo>
+    <plugin filename="libSurface.so" name="vrx::Surface">
+      <link_name>gemi_part</link_name>
+      <hull_length>1.5</hull_length> <hull_radius>0.45</hull_radius> 
+      <fluid_level>0.1</fluid_level>
+      <points>
+        <point>0.6 0.4 0</point>  <point>-0.6 0.4 0</point> 
+        <point>0.6 -0.4 0</point> <point>-0.6 -0.4 0</point> 
+      </points>
+      <wavefield>
+        <topic>/vrx/wavefield/parameters</topic>
+      </wavefield>
+    </plugin>
+  </gazebo>
+
+  <gazebo>
+    <plugin filename="libSimpleHydrodynamics.so" name="vrx::SimpleHydrodynamics">
+      <link_name>gemi_part</link_name>
+      <xDotU>5.0</xDotU> <yDotV>5.0</yDotV> <zDotW>20.0</zDotW> 
+      <kDotP>0.0</kDotP> <mDotQ>0.0</mDotQ> <nDotR>0.0</nDotR>
+      <xU>20.0</xU> <yV>20.0</yV> <zW>40.0</zW> 
+      <kP>20.0</kP> <mQ>80.0</mQ> <nR>20.0</nR>
+    </plugin>
+  </gazebo>
+
+  <gazebo>
+    <plugin filename="ignition-gazebo-thruster-system" name="ignition::gazebo::systems::Thruster">
+      <joint_name>left_outer_joint</joint_name>
+      <thrust_coefficient>0.02</thrust_coefficient> <fluid_density>1000</fluid_density>
+      <max_thrust_cmd>50.0</max_thrust_cmd> <velocity_control>true</velocity_control>
+    </plugin>
+    <plugin filename="ignition-gazebo-thruster-system" name="ignition::gazebo::systems::Thruster">
+      <joint_name>left_inner_joint</joint_name>
+      <thrust_coefficient>0.02</thrust_coefficient> <fluid_density>1000</fluid_density>
+      <max_thrust_cmd>50.0</max_thrust_cmd> <velocity_control>true</velocity_control>
+    </plugin>
+    <plugin filename="ignition-gazebo-thruster-system" name="ignition::gazebo::systems::Thruster">
+      <joint_name>right_inner_joint</joint_name>
+      <thrust_coefficient>0.02</thrust_coefficient> <fluid_density>1000</fluid_density>
+      <max_thrust_cmd>50.0</max_thrust_cmd> <velocity_control>true</velocity_control>
+    </plugin>
+    <plugin filename="ignition-gazebo-thruster-system" name="ignition::gazebo::systems::Thruster">
+      <joint_name>right_outer_joint</joint_name>
+      <thrust_coefficient>0.02</thrust_coefficient> <fluid_density>1000</fluid_density>
+      <max_thrust_cmd>50.0</max_thrust_cmd> <velocity_control>true</velocity_control>
+    </plugin>
+  </gazebo>
+
+</robot>
